@@ -66,7 +66,13 @@ if posicao is not None and not parar.is_set():
             teclado.tap("a")
             teclado.tap("c")
         tela, _, _ = capturar()
+        if achou is not None:
+            ref = cv2.imread("referencia.png")
+            h, w = ref.shape[:2]
+            x, y = posicao
+            cv2.rectangle(tela, (x - w // 2, y - h // 2), (x + w // 2, y + h // 2), (0, 255, 0), 3)
         cv2.imwrite("resultado.png", tela)
+        
         print("Concluído. Captura salva em resultado.png")
 
 ouvinte.stop()
